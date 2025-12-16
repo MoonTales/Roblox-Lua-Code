@@ -1,0 +1,18 @@
+-- Script: Leilaa
+
+local part = script.Parent
+
+-- Crear valor Brainrot
+local brainrot = Instance.new("IntValue")
+brainrot.Name = "Brainrot"
+brainrot.Value = 10
+brainrot.Parent = part
+
+part.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		brainrot.Value = brainrot.Value * 2
+		print("LEILAA ACTIVADA 🧠")
+		print("Brainrot actual: "..brainrot.Value)
+	end
+end)
